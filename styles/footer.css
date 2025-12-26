@@ -1,0 +1,61 @@
+.footer {
+    width: 100%;
+    background-image: url('../assets/images/footer-bg.png'); /* Sua onda preta */
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+    padding-top: 150px;
+    padding-bottom: 4rem;
+    margin-top: -50px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.footer-logo { width: 150px; margin-bottom: 2rem; }
+
+/* Ícones Sociais */
+.social-links { display: flex; gap: 1rem; }
+
+.social-links a {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-links img {
+    width: 20px; height: 20px;
+    transition: filter 0.3s;
+}
+
+/* Hover Icons */
+.social-links a:hover {
+    background-color: var(--blue-mid);
+    transform: translateY(-5px);
+}
+.social-links a:hover img {
+    filter: brightness(0) invert(1); /* Vira branco */
+}
+
+/* Links */
+.footer-nav {
+    display: flex; flex-wrap: wrap; gap: 4rem;
+}
+
+.nav-col h4 { color: var(--text-title); margin-bottom: 1.5rem; }
+.nav-col ul li { margin-bottom: 1rem; }
+
+.nav-col a {
+    color: var(--text-label); font-size: 0.875rem;
+    transition: color 0.3s;
+}
+.nav-col a:hover { color: #fff; }
+
+@media (min-width: 768px) {
+    .footer-content {
+        flex-direction: row; justify-content: space-between; align-items: flex-start;
+    }
+}

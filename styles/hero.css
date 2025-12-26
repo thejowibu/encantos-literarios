@@ -1,0 +1,63 @@
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 4rem;
+}
+
+/* Fundo Animado */
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/images/hero-background.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    z-index: 1;
+    
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* Conteúdo */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.8s forwards;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--text-title);
+    margin-bottom: 1.5rem;
+    line-height: 120%;
+}
+
+.hero p {
+    font-size: 1.125rem;
+    color: var(--text-body);
+    line-height: 150%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 768px) {
+    .hero h1 { font-size: 3.5rem; }
+    .hero p { font-size: 1.25rem; }
+}
