@@ -1,81 +1,206 @@
+/* styles/kit.css */
+
+/* --- HEADER DA SEÇÃO --- */
+.section-header {
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.section-header h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    color: #F8FBFB;
+    font-weight: 700;
+}
+
+.star-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.subtitle {
+    color: #BAC6C9;
+    margin-bottom: 4rem;
+    font-size: 1rem;
+}
+
 .kit-section {
     padding: 5rem 0;
     text-align: center;
     overflow: hidden;
 }
 
-.section-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-}
-
-.section-header h2 { font-size: 2rem; color: var(--text-title); }
-.subtitle { color: var(--text-label); margin-bottom: 4rem; }
-
-/* Display Container */
+/* --- CONTAINER DO DISPLAY --- */
 .kit-display {
     position: relative;
     width: 100%;
     max-width: 600px;
-    height: 450px;
-    margin: 0 auto;
+    height: 500px;
+    margin: 3rem auto 0;
     cursor: pointer;
 }
 
+/* --- O LIVRO (Frente) --- */
 .main-book {
-    position: relative;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 10;
     width: 220px;
-    margin: 0 auto;
     transition: transform 0.4s ease;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
 }
 
-/* Itens Base */
+/* --- ITENS ESCONDIDOS (Atrás) --- */
 .kit-item {
     position: absolute;
-    z-index: 5;
     top: 50%; left: 50%;
-    transform: translate(-50%, -50%) scale(0.8);
+    z-index: 1;
+    /* Estado inicial: escondido atrás do livro */
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    opacity: 0;
+    width: 80px;
     transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: bottom left;
 }
 
-/* Anotações Base */
+.kit-item img { width: 100%; height: auto; display: block; }
+.badge-group { transform-origin: center center; }
+
+
+/* --- ANOTAÇÕES (Textos) --- */
 .annotation {
     position: absolute;
-    color: var(--text-label);
+    color: #BAC6C9;
     font-size: 0.875rem;
-    opacity: 0;
+    font-weight: 500;
+    opacity: 0; /* Invisível por padrão no Desktop */
     transition: opacity 0.4s ease 0.2s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 20;
 }
 
-/* Mobile: Itens Visíveis */
-@media (max-width: 1023px) {
-    .bookmark-yellow { transform: translate(-20%, -50%) rotate(5deg); }
-    .bookmark-purple { transform: translate(0%, -50%) rotate(10deg); }
-    .badge-group { transform: translate(-90%, 20%); }
+/* --- POSICIONAMENTO DOS TEXTOS (AJUSTADO: Mais Alto) --- */
+
+/* 1. Livro (Topo Esquerda) - Subido para 0% ou até negativo se precisar */
+.text-book { 
+    top: -5%; 
+    left: 2%; 
 }
 
-/* Desktop: Hover Animation */
-@media (min-width: 1024px) {
-    .kit-display:hover .main-book { transform: scale(1.05); }
-    
-    .kit-display:hover .bookmark-yellow { 
-        opacity: 1; transform: translate(40%, -60%) rotate(15deg); 
+/* 2. Broche (Esquerda) - Subido consideravelmente */
+.text-badge { 
+    bottom: 55%; 
+    left: -8%; 
+}
+
+/* 3. Marca-páginas (Baixo Direita) */
+.text-bookmark { 
+    bottom: 5%; 
+    right: 5%; 
+}
+
+
+/* --- IMAGENS DAS SETAS --- */
+.kit-arrow {
+    position: absolute;
+    opacity: 0; /* Invisível por padrão no Desktop */
+    transition: opacity 0.4s ease 0.2s;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* --- POSICIONAMENTO DAS SETAS (Acompanhando os textos) --- */
+
+/* Seta 2: Livro (Topo) */
+.arrow-img-book {
+    top: 25px;
+    left: 50px;
+    width: 80px;
+}
+
+/* Seta 1: Broche (Esquerda) - Subida para alcançar o texto alto */
+.arrow-img-badge {
+    bottom: 180px; /* Aumentei para conectar com o texto que subiu */
+    left: 30px;
+    width: 70px;
+}
+
+/* Seta: Marca-páginas (Direita) */
+.arrow-img-bookmark {
+    bottom: 60px;
+    right: 50px;
+    width: 100px;
+}
+
+
+/* =========================================
+   ANIMAÇÃO DE HOVER (DESKTOP)
+   ========================================= */
+@media (min-width: 769px) {
+    /* Livro Zoom */
+    .kit-display:hover .main-book {
+        transform: translate(-50%, -50%) scale(1.05);
     }
-    .kit-display:hover .bookmark-purple { 
-        opacity: 1; transform: translate(80%, -40%) rotate(30deg); 
+
+    /* Itens se expandem */
+    .kit-display:hover .bookmark-yellow {
+        opacity: 1; z-index: 5;
+        transform: translate(40px, -140px) rotate(15deg) scale(1.1);
     }
-    .kit-display:hover .badge-group { 
-        opacity: 1; transform: translate(-140%, 40%); 
+
+    .kit-display:hover .bookmark-purple {
+        opacity: 1; z-index: 4;
+        transform: translate(70px, -110px) rotate(30deg) scale(1.1);
     }
+
+    .kit-display:hover .badge-group {
+        opacity: 1; z-index: 5;
+        transform: translate(-140px, 50px) scale(1);
+    }
+
+    /* Mostra textos e setas */
+    .kit-display:hover .annotation,
+    .kit-display:hover .kit-arrow {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVO (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+    .kit-display { height: 400px; }
+    .main-book { width: 160px; }
+    .star-icon { width: 30px; height: 30px; }
+
+    /* FORÇA A VISIBILIDADE NO MOBILE (Sem Hover) */
+    .annotation, 
+    .kit-arrow {
+        opacity: 1 !important;
+        display: block;
+    }
+
+    /* Ajustes de posição específicos para telas pequenas para não vazar */
+    .text-book { top: 0; left: 0; font-size: 0.75rem; }
+    .arrow-img-book { top: 25px; left: 30px; width: 60px; }
     
-    /* Textos posicionados */
-    .text-book { top: 10%; left: 10%; }
-    .text-badge { bottom: 20%; left: 0%; }
-    .text-bookmark { bottom: 10%; right: 10%; }
+    .text-badge { bottom: 45%; left: 0; font-size: 0.75rem; }
+    .arrow-img-badge { bottom: 140px; left: 20px; width: 50px; }
+
+    .text-bookmark { right: 0; font-size: 0.75rem; }
+    .arrow-img-bookmark { right: 30px; width: 80px; }
     
-    .kit-display:hover .annotation { opacity: 1; }
+    /* Opcional: Se quiser mostrar os itens (leque) levemente abertos no mobile também */
+    /*
+    .kit-item { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+    .bookmark-yellow { transform: translate(-30%, -80%) rotate(10deg) scale(0.8); }
+    .bookmark-purple { transform: translate(-10%, -70%) rotate(20deg) scale(0.8); }
+    .badge-group { transform: translate(-90%, 30%) scale(0.8); }
+    */
 }
